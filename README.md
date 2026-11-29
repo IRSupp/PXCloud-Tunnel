@@ -8,14 +8,14 @@ Connect your servers. Manage your tunnels from one menu.
 
 <p>
 <a href="https://t.me/irsupplm_bot"><img alt="Buy a license" src="https://img.shields.io/badge/BUY_A_LICENSE-irsupplm__bot-F4B942?style=for-the-badge&logo=telegram&logoColor=white"></a>
-<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.7.3"><img alt="Download 1.7.3" src="https://img.shields.io/badge/DOWNLOAD-v1.7.3-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0"><img alt="Download 1.8.0" src="https://img.shields.io/badge/DOWNLOAD-v1.8.0-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 **[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال تلگرام / Telegram channel](https://t.me/irsuppchannel)**
 
 [راهنمای فارسی](#فارسی) · [English guide](#english)
 
-نسخهٔ پایدار **1.7.3** · Ubuntu **24.04** · **x86_64 / amd64**
+نسخهٔ پایدار **1.8.0** · Ubuntu **24.04** · **x86_64 / amd64**
 
 </div>
 
@@ -36,7 +36,7 @@ PXCloud بین سرور ایران و سرور خارج شما اتصال برق
 - برنامه‌ای برای ورود به سرور با SSH، مثل نرم‌افزاری که معمولاً برای مدیریت سرور استفاده می‌کنید.
 - سرویس کاربران، مثل WireGuard یا Xray، باید جداگانه روی سرور ایران راه‌اندازی شده باشد؛ PXCloud خودش حساب کاربری یا کانفیگ اتصال کاربران نمی‌سازد.
 
-در این راهنما **A یعنی ایران** و **B یعنی خارج**؛ سرور خارج می‌تواند در هر کشوری باشد. دو پنجرهٔ SSH باز کنید و نام آن‌ها را «ایران» و «خارج» بگذارید. دستورها را داخل پنجرهٔ سرور بنویسید، نه در ترمینال ویندوز. در منوها شماره یا حرف کنار گزینه را بنویسید و Enter بزنید؛ حروف بزرگ و کوچک فرقی ندارند. تانل‌ها از 1 تا 5 هستند، لایسنس L، حذف X و خروج یا بازگشت همیشه 0 است.
+در این راهنما **A یعنی ایران** و **B یعنی خارج**؛ سرور خارج می‌تواند در هر کشوری باشد. دو پنجرهٔ SSH باز کنید و نام آن‌ها را «ایران» و «خارج» بگذارید. دستورها را داخل پنجرهٔ سرور بنویسید، نه در ترمینال ویندوز. در منوها شماره یا حرف کنار گزینه را بنویسید و Enter بزنید؛ حروف بزرگ و کوچک فرقی ندارند. تانل‌ها از 1 تا 6 هستند، لایسنس L، حذف X و خروج یا بازگشت همیشه 0 است.
 
 ### ۱. لایسنس بخرید
 
@@ -48,23 +48,23 @@ PXCloud بین سرور ایران و سرور خارج شما اتصال برق
 
 **محل اجرا: یک بار روی ایران، یک بار روی خارج.**
 
-با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.7.3 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
+با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.8.0 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
 
 </div>
 
 ```bash
-mkdir -p /root/pxcloud-install-1.7.3 &&
-cd /root/pxcloud-install-1.7.3 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/PXCloud-Tunnel-1.7.3-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.0 &&
+cd /root/pxcloud-install-1.8.0 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-1.8.0-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
 <div dir="rtl">
 
-در پایان، با دستور زیر نسخه را ببینید. باید **1.7.3** نمایش داده شود:
+در پایان، با دستور زیر نسخه را ببینید. باید **1.8.0** نمایش داده شود:
 
 </div>
 
@@ -113,6 +113,10 @@ scp /root/PXCloud-invitation.json "root@${PXC_FOREIGN_IP}:/root/PXCloud-invitati
 
 ### ۴. اولین تانل را بسازید
 
+**برای راه‌اندازی سپند، در هر دو سرور گزینهٔ 2 — Sepand را انتخاب کنید.** بقیهٔ مراحل زیر یکسان است. سپند به‌صورت پیش‌فرض ۸ اتصال دارد؛ از تنظیمات پیشرفته هنگام نصب یا **8 — Edit connection settings** می‌توانید تعداد را بین ۱ تا ۳۲ انتخاب کنید. پورت و تعداد اتصال باید در دو سمت یکسان باشند. محدودکنندهٔ سرعت نرم‌افزاری ندارد؛ سرعت واقعی به مسیر و توان سرورها بستگی دارد.
+
+مثال زیر رخش را نشان می‌دهد؛ اگر سپند را می‌خواهید، در تمام مراحل به‌جای **1 — Rakhsh**، گزینهٔ **2 — Sepand** را بزنید.
+
 **روی ایران** دستور `pxcloud` را بزنید:
 
 1. **1 — Rakhsh** و سپس **1 — Install** را انتخاب کنید.
@@ -128,7 +132,7 @@ scp /root/PXCloud-invitation.json "root@${PXC_FOREIGN_IP}:/root/PXCloud-invitati
 | **2 — Import Config File** | فایل خصوصی نشان‌داده‌شده روی ایران را به خارج منتقل کنید؛ سپس مسیر آن را وارد کنید. دستور نمونه پایین همین بخش است. |
 | **3 — Manual Setup (step by step)** | روی ایران، داخل Current Config گزینهٔ **M** و سپس `SHOW` را بزنید. سمت خارج تک‌تک مقدارها را با همان ترتیب و عنوان می‌پرسد. برای لغو ورود دستی `BACK` بنویسید. |
 
-روش اول معمولاً ساده‌تر است. در بستهٔ اصلاح‌شدهٔ 1.7.3، اگر عنوان زرد SERVER B CONNECTION CONFIG هم همراه بلوک کپی شود، برنامه آن را می‌پذیرد. متن کپی‌شده و مقادیر دستی حاوی کلید خصوصی‌اند؛ آن‌ها را در کانال، گروه یا تیکت عمومی نگذارید. کد کپی‌شدنی صرفاً قالب انتقال است و رمزگذاری محسوب نمی‌شود. کلیدها و گواهی‌های روش دستی باید دقیقاً از خروجی ایران کپی شوند.
+روش اول معمولاً ساده‌تر است. در این نسخه، اگر عنوان زرد SERVER B CONNECTION CONFIG هم همراه بلوک کپی شود، برنامه آن را می‌پذیرد. متن کپی‌شده و مقادیر دستی حاوی کلید خصوصی‌اند؛ آن‌ها را در کانال، گروه یا تیکت عمومی نگذارید. کد کپی‌شدنی صرفاً قالب انتقال است و رمزگذاری محسوب نمی‌شود. کلیدها و گواهی‌های روش دستی باید دقیقاً از خروجی ایران کپی شوند.
 
 <details>
 <summary><strong>اگر روش دوم، یعنی فایل، را انتخاب کردید</strong></summary>
@@ -153,6 +157,7 @@ scp /etc/pxcloud/connections/next-peer.json "root@${PXC_FOREIGN_IP}:/root/Rakhsh
 | تانل | تنظیمات قابل ویرایش |
 | :--- | :--- |
 | Rakhsh | پروفایل، UDP/TCP، پورت و سقف سرعت خروجی همان سرور |
+| Sepand | پورت ایران و تعداد اتصال از ۱ تا ۳۲؛ روی هر دو سمت یکسان |
 | Light Tunnel | پورت ایران؛ این مقدار را روی هر دو سمت یکسان وارد کنید |
 | wg-custume | پورت ایران و پورت خارج؛ بازیابی خودکار، پورت‌های جایگزین و زمان‌بندی خود را حفظ می‌کند |
 | GRE | شناسهٔ GRE؛ روی هر دو سمت یکسان |
@@ -164,7 +169,7 @@ scp /etc/pxcloud/connections/next-peer.json "root@${PXC_FOREIGN_IP}:/root/Rakhsh
 
 **Current Config** همیشه تنظیمات ذخیره‌شده و وضعیت سرویس محلی را نشان می‌دهد. کلیدهای خصوصی در نمایش عادی مخفی‌اند. گزینهٔ **F** با تأیید `SHOW` محتوای کامل فایل خصوصی را نمایش می‌دهد. در تنظیمات رخش، نوع انتقال با نام **UDP** یا **TCP** دیده می‌شود.
 
-برای Light Tunnel، wg-custume، GRE و VXLAN هم از منوی همان تانل بروید. هرکدام تنظیمات مستقل دارند؛ افزودن یا حذف یک تانل کلیدهای بقیه را تغییر نمی‌دهد. لایسنس، هویت جفت‌سرور، مسیریابی کاربران و Failover مشترک‌اند.
+برای Sepand، Light Tunnel، wg-custume، GRE و VXLAN هم از منوی همان تانل بروید. هرکدام تنظیمات مستقل دارند؛ افزودن یا حذف یک تانل کلیدهای بقیه را تغییر نمی‌دهد. لایسنس، هویت جفت‌سرور، مسیریابی کاربران و Failover مشترک‌اند.
 
 **فایل معرفی مرحلهٔ ۳ هنوز لازم است:** `PXCloud-invitation.json` برای جفت‌سازی لایسنس است و این سه روش جای آن را نمی‌گیرند. نمایش `active` فقط وضعیت سرویس محلی است؛ ارتباط دو سمت را در بخش تست بررسی کنید.
 
@@ -266,22 +271,23 @@ pxcloud test --tunnel all --full --seconds 20 --streams 1
 | کلید | گزینه |
 | :--- | :--- |
 | **1** | Rakhsh — سبز |
-| **2** | Light Tunnel — آبی روشن |
-| **3** | wg-custume — قرمز |
-| **4** | GRE — فیروزه‌ای |
-| **5** | VXLAN — بنفش |
+| **2** | Sepand — زرد |
+| **3** | Light Tunnel — آبی روشن |
+| **4** | wg-custume — قرمز |
+| **5** | GRE — فیروزه‌ای |
+| **6** | VXLAN — بنفش |
 | **S / C / E / V** | تنظیم سرورها / رنج کاربران / خروجی تنظیمات خارج / ترافیک Xray |
 | **Q / F / G / T / W** | داشبورد / تغییر مسیر خودکار / رویدادها / تست / بازیابی پورت |
 | **U** | دریافت و نصب آخرین نسخهٔ پایدار |
 | **L / X / 0** | لایسنس / حذف / خروج یا بازگشت |
 
-`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.7.3** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
+`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.8.0** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
 
 نصب‌های قبلی بدون ساخت مجدد اتصال‌ها قابل استفاده‌اند. برای گرفتن فایل مستقل، روی ایران وارد **Current Config** همان تانل شوید. ابتدا هر دو سمت را به نسخهٔ جدید ارتقا دهید. فایل‌های قدیمی چندتانلی فقط برای سازگاری در مسیر قدیمی Import پذیرفته می‌شوند؛ آن‌ها را در Connection Setup وارد نکنید.
 
 ### آپدیت از داخل برنامه
 
-**اگر قبلاً 1.7.3 را نصب کرده‌اید:** برای دریافت اصلاح کپی کانفیگ و ویرایش تنظیمات، دستورهای مرحلهٔ ۲ را دوباره روی هر دو سرور اجرا کنید و منوی قدیمی را ببندید و باز کنید. گزینهٔ U بستهٔ هم‌شماره را دوباره نصب نمی‌کند. تنظیمات ذخیره‌شده حفظ می‌شوند.
+**برای ارتقا از 1.7.3 به 1.8.0، روی هر دو سرور گزینهٔ U را بزنید.** سپند با شمارهٔ ۲ اضافه می‌شود؛ شمارهٔ Light و تانل‌های بعدی یک واحد جابه‌جا شده است. اتصال‌های فعلی و تنظیمات ذخیره‌شده حفظ می‌شوند.
 
 از نسخهٔ **1.7.2** به بعد، در منوی اصلی **U — Update to latest stable version** را بزنید. برنامه آخرین نسخهٔ پایدار گیت‌هاب را بررسی می‌کند؛ اگر جدیدتر باشد، دانلود و پس از تأیید امضا و صحت فایل‌ها نصب می‌شود. بعد، منوی نسخهٔ جدید خودکار باز می‌شود. اگر آپدیتی نباشد، چیزی تغییر نمی‌کند.
 
@@ -357,7 +363,7 @@ pxcloud license recover
 
 </details>
 
-هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.7.3](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.7.3)** است.
+هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.8.0](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)** است.
 
 </div>
 
@@ -376,7 +382,7 @@ PXCloud connects your Iran-side server to a foreign server. You choose which use
 - The public IP and login credentials for each server.
 - An existing user service, such as WireGuard or Xray, on A. PXCloud does not create user accounts or end-user connection profiles.
 
-Open two SSH windows and label them **Iran** and **Foreign**. Run commands in the indicated server window, not in your local Windows terminal. To select a menu option, type its number or letter and press Enter; letters are case-insensitive. Tunnels use 1–5, licensing uses L, uninstall uses X, and Exit or Back is always 0.
+Open two SSH windows and label them **Iran** and **Foreign**. Run commands in the indicated server window, not in your local Windows terminal. To select a menu option, type its number or letter and press Enter; letters are case-insensitive. Tunnels use 1–6, licensing uses L, uninstall uses X, and Exit or Back is always 0.
 
 ### 1. Buy a license
 
@@ -386,19 +392,19 @@ If your Iran IP has already been exempted by the administrator, see **Exempt IPs
 
 ### 2. Install on both servers
 
-**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.7.3:
+**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.8.0:
 
 ```bash
-mkdir -p /root/pxcloud-install-1.7.3 &&
-cd /root/pxcloud-install-1.7.3 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/PXCloud-Tunnel-1.7.3-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.7.3/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.0 &&
+cd /root/pxcloud-install-1.8.0 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-1.8.0-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
-Check the installed version; it should show **1.7.3**:
+Check the installed version; it should show **1.8.0**:
 
 ```bash
 pxcloud --version
@@ -435,6 +441,10 @@ Use the invitation within **15 minutes**. If it expires, create and transfer a f
 
 ### 4. Create your first tunnel
 
+**For Sepand, choose 2 — Sepand on both servers.** The remaining steps are the same. Sepand defaults to 8 connections; advanced installation settings or **8 — Edit connection settings** let you choose 1–32. Match the port and connection count on both endpoints. There is no software rate cap; actual throughput depends on your path and server capacity.
+
+The example below uses Rakhsh. To install Sepand, substitute **2 — Sepand** wherever it says **1 — Rakhsh**.
+
 **On Iran**, run `pxcloud`:
 
 1. Select **1 — Rakhsh**, then **1 — Install**.
@@ -450,7 +460,7 @@ Use the invitation within **15 minutes**. If it expires, create and transfer a f
 | **2 — Import Config File** | Transfer the private peer file from Iran, then enter its local path on Foreign. See the example below. |
 | **3 — Manual Setup (step by step)** | On Iran, choose **M** in Current Config, then `SHOW`. Enter each displayed value at the matching Foreign prompt, in the same order. Type `BACK` to cancel manual entry. |
 
-Paste is usually the simplest option. The corrected 1.7.3 package also accepts the yellow SERVER B CONNECTION CONFIG heading if it is included in the selection. The block and manual values contain private keys; keep them out of public messages. The copyable code is a transfer format, not encryption. Copy certificates and keys exactly from Iran.
+Paste is usually the simplest option. The current package also accepts the yellow SERVER B CONNECTION CONFIG heading if it is included in the selection. The block and manual values contain private keys; keep them out of public messages. The copyable code is a transfer format, not encryption. Copy certificates and keys exactly from Iran.
 
 <details>
 <summary><strong>If you selected Import Config File</strong></summary>
@@ -471,6 +481,7 @@ Enter `/root/Rakhsh-peer.json` in **Import Config File** on Foreign. For another
 | Tunnel | Editable settings |
 | :--- | :--- |
 | Rakhsh | Profile, UDP/TCP, port and this server's outbound rate limit |
+| Sepand | Iran port and connection count from 1 to 32; match both endpoints |
 | Light Tunnel | Iran port; enter the same value on both endpoints |
 | wg-custume | Iran and foreign ports; recovery alternate ports and timing are retained |
 | GRE | GRE identifier; match both endpoints |
@@ -482,7 +493,7 @@ To update an existing connection, open **I — Connection Setup** in that tunnel
 
 **Current Config** shows saved settings and local service state at any time. Secrets remain hidden by default. **F**, followed by `SHOW`, displays the full private file. Rakhsh's transport setting is displayed as **UDP** or **TCP**.
 
-The same workflow applies to Light Tunnel, wg-custume, GRE and VXLAN. Each has independent connection settings. Adding or removing one preserves the other connections' keys. Licensing, server-pair identity, user routing and failover remain shared.
+The same workflow applies to Sepand, Light Tunnel, wg-custume, GRE and VXLAN. Each has independent connection settings. Adding or removing one preserves the other connections' keys. Licensing, server-pair identity, user routing and failover remain shared.
 
 **Step 3 still applies:** `PXCloud-invitation.json` pairs the license; these three methods do not replace it. A local `active` service does not prove end-to-end connectivity; use Tunnel tests.
 
@@ -572,22 +583,23 @@ The bold yellow **Server IPv4** line above the menu identifies the current serve
 | Key | Option |
 | :--- | :--- |
 | **1** | Rakhsh — green |
-| **2** | Light Tunnel — light blue |
-| **3** | wg-custume — red |
-| **4** | GRE — cyan |
-| **5** | VXLAN — purple |
+| **2** | Sepand — yellow |
+| **3** | Light Tunnel — light blue |
+| **4** | wg-custume — red |
+| **5** | GRE — cyan |
+| **6** | VXLAN — purple |
 | **S / C / E / V** | Server setup / Client ranges / Export peer config / V2Ray traffic |
 | **Q / F / G / T / W** | Quality dashboard / Failover / Event log / Tests / Port recovery |
 | **U** | Download and install the latest stable version |
 | **L / X / 0** | Licensing / Uninstall / Exit or Back |
 
-`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.7.3**; earlier versions use different numbers.
+`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.8.0**; earlier versions use different numbers.
 
 Existing connections remain usable without rebuilding them. Upgrade both endpoints before using the new peer files. On Iran, open the connection's **Current Config** to generate its own file. Legacy multi-tunnel bundles remain supported only by the legacy import path; do not use them with Connection Setup.
 
 ### Update from the menu
 
-**Already on 1.7.3?** Rerun step 2 on each endpoint to obtain the paste and settings fixes, then reopen old menus. U does not reinstall a package with the same version number. Saved settings are retained.
+**To upgrade from 1.7.3 to 1.8.0, choose U on both endpoints.** Sepand is inserted at number 2, shifting Light and later entries down one. Existing connections and saved settings are retained.
 
 Starting with **1.7.2**, select **U — Update to latest stable version** in the main menu. A newer stable GitHub release is downloaded, its signature and checksums are verified, and the package is installed. The updated menu opens automatically. If there is no newer version, nothing changes.
 
@@ -651,12 +663,12 @@ Recovery requires a valid local backup and fresh online approval. It does not re
 
 </details>
 
-When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.7.3 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.7.3)** for changes, validation details and signed-checksum instructions.
+When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.8.0 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)** for changes, validation details and signed-checksum instructions.
 
 ---
 
 <div align="center">
 
-**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.7.3)**
+**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)**
 
 </div>
