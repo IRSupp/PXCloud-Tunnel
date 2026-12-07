@@ -8,14 +8,14 @@ Connect your servers. Manage your tunnels from one menu.
 
 <p>
 <a href="https://t.me/irsupplm_bot"><img alt="Buy a license" src="https://img.shields.io/badge/BUY_A_LICENSE-irsupplm__bot-F4B942?style=for-the-badge&logo=telegram&logoColor=white"></a>
-<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0"><img alt="Download 1.8.0" src="https://img.shields.io/badge/DOWNLOAD-v1.8.0-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1"><img alt="Download 1.8.1" src="https://img.shields.io/badge/DOWNLOAD-v1.8.1-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 **[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال تلگرام / Telegram channel](https://t.me/irsuppchannel)**
 
 [راهنمای فارسی](#فارسی) · [English guide](#english)
 
-نسخهٔ پایدار **1.8.0** · Ubuntu **24.04** · **x86_64 / amd64**
+نسخهٔ پایدار **1.8.1** · Ubuntu **24.04** · **x86_64 / amd64**
 
 </div>
 
@@ -48,23 +48,23 @@ PXCloud بین سرور ایران و سرور خارج شما اتصال برق
 
 **محل اجرا: یک بار روی ایران، یک بار روی خارج.**
 
-با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.8.0 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
+با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.8.1 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
 
 </div>
 
 ```bash
-mkdir -p /root/pxcloud-install-1.8.0 &&
-cd /root/pxcloud-install-1.8.0 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-1.8.0-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.1 &&
+cd /root/pxcloud-install-1.8.1 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-1.8.1-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
 <div dir="rtl">
 
-در پایان، با دستور زیر نسخه را ببینید. باید **1.8.0** نمایش داده شود:
+در پایان، با دستور زیر نسخه را ببینید. باید **1.8.1** نمایش داده شود:
 
 </div>
 
@@ -76,40 +76,32 @@ pxcloud --version
 
 اگر دریافت فایل یا نصب خطا داد، به مرحلهٔ بعد نروید؛ بخش «اگر به مشکل خوردید» را ببینید. موتورهای اتصال داخل بسته هستند، ولی نصب بعضی ابزارهای سیستم همچنان به اینترنت نیاز دارد.
 
-### ۳. لایسنس را فعال و دو سرور را به هم معرفی کنید
+### ۳. لایسنس را فعال و دو سرور را Pair کنید
 
-**روی ایران** این دستور را اجرا کنید:
+**روی ایران** دستور `pxcloud license` را اجرا کنید:
 
-</div>
+1. گزینهٔ **1 — Activate Iran license** را بزنید و کلید خریداری‌شده را وارد کنید. برای IP معاف، گزینهٔ 2 را انتخاب کنید.
+2. گزینهٔ **3 — Pair foreign server** را بزنید و IP سرور خارج را وارد کنید.
+3. برای محل ذخیرهٔ دعوت‌نامه Enter بزنید تا مسیر پیشنهادی استفاده شود.
+4. زیر عنوان زرد **SERVER B PAIRING CONFIG** تمام متن از `PXPAIR1:` تا `END` را کپی کنید. برنامه تا زدن Enter منتظر می‌ماند.
 
-```bash
-pxcloud license
-```
+**روی خارج** دستور `pxcloud license` را اجرا کنید:
 
-<div dir="rtl">
+1. گزینهٔ **4 — Join pair** را انتخاب کنید.
+2. گزینهٔ **1 — Paste Pairing Config** را بزنید و بلوک ایران را بچسبانید.
+3. پس از پیام موفقیت، با **0** برگردید و مرحلهٔ ساخت تانل را انجام دهید.
 
-1. گزینهٔ **1 — Activate Iran license** را بزنید و کلید خریداری‌شده را وارد کنید.
-2. پس از موفقیت، در همان منو گزینهٔ **3 — Pair foreign server (from Iran)** را بزنید.
-3. در سؤال `Foreign public IPv4`، **IP سرور خارج** را وارد کنید.
-4. در سؤال `Invitation output path`، این مسیر را وارد کنید: `/root/PXCloud-invitation.json`.
-5. با **0** از این منو خارج شوید تا بتوانید دستور بعدی را اجرا کنید.
+دعوت‌نامه را **ظرف ۱۵ دقیقه** استفاده کنید. فقط برای همان IP خارج معتبر است. این متن خصوصی است؛ در گروه، کانال یا تیکت عمومی منتشرش نکنید. برای واردکردن فایل قبلی هم گزینهٔ **2 — Import Config File** در بخش Join pair وجود دارد.
 
-حالا فایل معرفی را به خارج بفرستید. **کادر زیر را روی ایران اجرا کنید.** خودش IP خارج را از شما می‌پرسد؛ بعد ممکن است رمز ورود سرور خارج را بخواهد:
+**کانفیگ Pair با کانفیگ تانل متفاوت است:** اول Pair را انجام دهید، سپس در مرحلهٔ بعد کانفیگ تانل را وارد کنید.
 
-</div>
+### قطع Pair یا تعویض سرور خارج
 
-```bash
-read -r -p "Foreign server IP: " PXC_FOREIGN_IP &&
-scp /root/PXCloud-invitation.json "root@${PXC_FOREIGN_IP}:/root/PXCloud-invitation.json"
-```
+**از خود ایران:** وارد `pxcloud license` شوید، گزینهٔ **7 — Unpair foreign server** را بزنید و برای تأیید `UNPAIR` بنویسید. تمام تانل‌های PXCloud این جفت روی ایران متوقف و اجرای خودکارشان غیرفعال می‌شود؛ لایسنس و هویت ایران باقی می‌مانند. تنظیمات قبلی سایت در پوشهٔ خصوصی `unpaired` نگه‌داری می‌شوند. بعد از موفقیت می‌توانید بدون انتظار شش‌ساعته سرور خارج جدید را Pair و تانل‌ها را برای آن تنظیم کنید.
 
-<div dir="rtl">
+**از ربات:** در صفحهٔ لایسنس خودتان، **قطع Pair سرور خارج** را انتخاب و تأیید کنید. ربات ابتدا «در انتظار تأیید قطع توسط ایران» را نشان می‌دهد. سرور ایران با نسخهٔ **1.8.1 یا جدیدتر** و سرویس لایسنس فعال، فرمان را معمولاً ظرف حدود ۳۰ ثانیه دریافت می‌کند. با **بررسی وضعیت قطع** نتیجه را ببینید. اگر ایران آفلاین یا نسخه‌اش قدیمی باشد، درخواست منتظر می‌ماند و Pair جدید تا تأیید قطع مجاز نیست.
 
-هنگام نوشتن رمز SSH چیزی روی صفحه دیده نمی‌شود؛ طبیعی است. اگر اولین اتصال سؤال تأیید هویت سرور نشان داد، اثرانگشت آن را با اطلاعات سرورتان تطبیق دهید.
-
-**روی خارج** دستور `pxcloud license` را اجرا کنید، گزینهٔ **4 — Join pair (on foreign server)** را بزنید و مسیر `/root/PXCloud-invitation.json` را وارد کنید. پس از موفقیت، **0** را بزنید.
-
-**فایل معرفی را ظرف ۱۵ دقیقه استفاده کنید.** اگر زمانش گذشت، دوباره از گزینهٔ 3 روی ایران فایل تازه بسازید و انتقال دهید. این فایل خصوصی است؛ آن را در کانال یا گروه ارسال نکنید.
+دریافت فرمان ربات مستقل از بررسی شش‌ساعتهٔ اعتبار لایسنس است و آن را تمدید نمی‌کند. Unpair مجوز کش‌شدهٔ خارج را از راه دور پاک نمی‌کند؛ ارتباط با توقف سمت ایران قطع و تمدید مجوز Pair قبلی رد می‌شود. برای راه‌اندازی دوباره باید Pair و تنظیمات اتصال را تکمیل کنید.
 
 ### ۴. اولین تانل را بسازید
 
@@ -171,7 +163,7 @@ scp /etc/pxcloud/connections/next-peer.json "root@${PXC_FOREIGN_IP}:/root/Rakhsh
 
 برای Sepand، Light Tunnel، wg-custume، GRE و VXLAN هم از منوی همان تانل بروید. هرکدام تنظیمات مستقل دارند؛ افزودن یا حذف یک تانل کلیدهای بقیه را تغییر نمی‌دهد. لایسنس، هویت جفت‌سرور، مسیریابی کاربران و Failover مشترک‌اند.
 
-**فایل معرفی مرحلهٔ ۳ هنوز لازم است:** `PXCloud-invitation.json` برای جفت‌سازی لایسنس است و این سه روش جای آن را نمی‌گیرند. نمایش `active` فقط وضعیت سرویس محلی است؛ ارتباط دو سمت را در بخش تست بررسی کنید.
+**Pair مرحلهٔ ۳ هنوز لازم است:** کانفیگ Pair برای جفت‌سازی لایسنس است و کانفیگ تانل جای آن را نمی‌گیرد. نمایش `active` فقط وضعیت سرویس محلی است؛ ارتباط دو سمت را در بخش تست بررسی کنید.
 
 ### ۵. مشخص کنید ترافیک چه سرویسی از تانل عبور کند
 
@@ -281,13 +273,13 @@ pxcloud test --tunnel all --full --seconds 20 --streams 1
 | **U** | دریافت و نصب آخرین نسخهٔ پایدار |
 | **L / X / 0** | لایسنس / حذف / خروج یا بازگشت |
 
-`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.8.0** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
+`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.8.1** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
 
 نصب‌های قبلی بدون ساخت مجدد اتصال‌ها قابل استفاده‌اند. برای گرفتن فایل مستقل، روی ایران وارد **Current Config** همان تانل شوید. ابتدا هر دو سمت را به نسخهٔ جدید ارتقا دهید. فایل‌های قدیمی چندتانلی فقط برای سازگاری در مسیر قدیمی Import پذیرفته می‌شوند؛ آن‌ها را در Connection Setup وارد نکنید.
 
 ### آپدیت از داخل برنامه
 
-**برای ارتقا از 1.7.3 به 1.8.0، روی هر دو سرور گزینهٔ U را بزنید.** سپند با شمارهٔ ۲ اضافه می‌شود؛ شمارهٔ Light و تانل‌های بعدی یک واحد جابه‌جا شده است. اتصال‌های فعلی و تنظیمات ذخیره‌شده حفظ می‌شوند.
+**برای ارتقا به 1.8.1، روی هر دو سرور گزینهٔ U را بزنید.** سپس روی ایران یک بار `sudo systemctl restart pxcloud-license.service` را اجرا کنید تا دریافت فرمان ربات فعال شود. اگر درخواست Unpair منتظر باشد، پس از دریافت فرمان تانل‌ها متوقف می‌شوند. ارتقای بسته به‌تنهایی تنظیمات اتصال را حذف نمی‌کند.
 
 از نسخهٔ **1.7.2** به بعد، در منوی اصلی **U — Update to latest stable version** را بزنید. برنامه آخرین نسخهٔ پایدار گیت‌هاب را بررسی می‌کند؛ اگر جدیدتر باشد، دانلود و پس از تأیید امضا و صحت فایل‌ها نصب می‌شود. بعد، منوی نسخهٔ جدید خودکار باز می‌شود. اگر آپدیتی نباشد، چیزی تغییر نمی‌کند.
 
@@ -363,7 +355,7 @@ pxcloud license recover
 
 </details>
 
-هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.8.0](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)** است.
+هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.8.1](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)** است.
 
 </div>
 
@@ -392,19 +384,19 @@ If your Iran IP has already been exempted by the administrator, see **Exempt IPs
 
 ### 2. Install on both servers
 
-**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.8.0:
+**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.8.1:
 
 ```bash
-mkdir -p /root/pxcloud-install-1.8.0 &&
-cd /root/pxcloud-install-1.8.0 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-1.8.0-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.0/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.1 &&
+cd /root/pxcloud-install-1.8.1 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-1.8.1-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
-Check the installed version; it should show **1.8.0**:
+Check the installed version; it should show **1.8.1**:
 
 ```bash
 pxcloud --version
@@ -414,30 +406,24 @@ If downloading or installation fails, stop and use **Troubleshooting** below. En
 
 ### 3. Activate the license and pair the servers
 
-**On Iran**, run:
+**On Iran**, run `pxcloud license`:
 
-```bash
-pxcloud license
-```
+1. Choose **1 — Activate Iran license** and enter your key. Use option 2 for an administrator-approved exempt IP.
+2. Choose **3 — Pair foreign server** and enter the foreign server IP.
+3. Press Enter to accept the suggested invitation file path.
+4. Copy the complete block from `PXPAIR1:` through `END`, below the yellow **SERVER B PAIRING CONFIG** heading. Press Enter when finished copying.
 
-1. Select **1 — Activate Iran license** and enter your purchased key.
-2. After success, select **3 — Pair foreign server (from Iran)** in the same menu.
-3. Enter the foreign server's public IP at `Foreign public IPv4`.
-4. Enter `/root/PXCloud-invitation.json` at `Invitation output path`.
-5. Select **0** to leave this menu before running the next command.
+**On Foreign**, run `pxcloud license`, choose **4 — Join pair**, then **1 — Paste Pairing Config** and paste the block. After success, return with **0** and proceed to tunnel setup.
 
-**On Iran**, copy the invitation to Foreign. This block asks for the foreign IP, then SSH may ask for that server's password:
+Use the invitation within **15 minutes**, on its intended foreign IP. Keep it private. **2 — Import Config File** remains available for saved invitations. Pairing configuration and tunnel configuration are separate: complete pairing first, then configure the tunnel.
 
-```bash
-read -r -p "Foreign server IP: " PXC_FOREIGN_IP &&
-scp /root/PXCloud-invitation.json "root@${PXC_FOREIGN_IP}:/root/PXCloud-invitation.json"
-```
+### Unpair or replace the foreign server
 
-SSH passwords are not displayed while typing. For a first-time host-key prompt, check the fingerprint against your server's records.
+**From Iran:** run `pxcloud license`, choose **7 — Unpair foreign server** and type `UNPAIR` to confirm. All PXCloud tunnel services for this pair stop on Iran and their automatic startup is disabled. The Iran license and identity are retained; the previous site settings are archived privately under `unpaired`. After success, pair the new foreign server without the previous six-hour wait, then configure tunnels for it.
 
-**On Foreign**, run `pxcloud license`, select **4 — Join pair (on foreign server)** and enter `/root/PXCloud-invitation.json`. After success, select **0**.
+**From the bot:** open your license, choose the foreign-server Unpair button and confirm. The request remains pending until Iran acknowledges stopping the connection. Iran requires **1.8.1 or later** and a running licensing service; commands are normally checked about every 30 seconds. Use the status button to check completion. An offline or older Iran installation leaves the request pending and blocks new pairing until acknowledged.
 
-Use the invitation within **15 minutes**. If it expires, create and transfer a fresh one using option 3 on Iran. Keep this file private.
+Command checks do not renew or replace the six-hour licensing cycle. Unpair cannot remotely erase a foreign server's cached entitlement; stopping Iran breaks the pair's connection, and subsequent renewals for the removed peer are rejected. Pair and configure the connection again before restarting tunnels.
 
 ### 4. Create your first tunnel
 
@@ -495,7 +481,7 @@ To update an existing connection, open **I — Connection Setup** in that tunnel
 
 The same workflow applies to Sepand, Light Tunnel, wg-custume, GRE and VXLAN. Each has independent connection settings. Adding or removing one preserves the other connections' keys. Licensing, server-pair identity, user routing and failover remain shared.
 
-**Step 3 still applies:** `PXCloud-invitation.json` pairs the license; these three methods do not replace it. A local `active` service does not prove end-to-end connectivity; use Tunnel tests.
+**Step 3 still applies:** The Pairing Config pairs the license; these three methods do not replace it. A local `active` service does not prove end-to-end connectivity; use Tunnel tests.
 
 ### 5. Choose which user traffic uses the tunnel
 
@@ -593,13 +579,13 @@ The bold yellow **Server IPv4** line above the menu identifies the current serve
 | **U** | Download and install the latest stable version |
 | **L / X / 0** | Licensing / Uninstall / Exit or Back |
 
-`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.8.0**; earlier versions use different numbers.
+`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.8.1**; earlier versions use different numbers.
 
 Existing connections remain usable without rebuilding them. Upgrade both endpoints before using the new peer files. On Iran, open the connection's **Current Config** to generate its own file. Legacy multi-tunnel bundles remain supported only by the legacy import path; do not use them with Connection Setup.
 
 ### Update from the menu
 
-**To upgrade from 1.7.3 to 1.8.0, choose U on both endpoints.** Sepand is inserted at number 2, shifting Light and later entries down one. Existing connections and saved settings are retained.
+**To upgrade to 1.8.1, choose U on both endpoints.** Then run `sudo systemctl restart pxcloud-license.service` once on Iran to load bot-command support. A pending Unpair request stops tunnels when received. Updating the package alone preserves connection settings.
 
 Starting with **1.7.2**, select **U — Update to latest stable version** in the main menu. A newer stable GitHub release is downloaded, its signature and checksums are verified, and the package is installed. The updated menu opens automatically. If there is no newer version, nothing changes.
 
@@ -663,12 +649,12 @@ Recovery requires a valid local backup and fresh online approval. It does not re
 
 </details>
 
-When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.8.0 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)** for changes, validation details and signed-checksum instructions.
+When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.8.1 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)** for changes, validation details and signed-checksum instructions.
 
 ---
 
 <div align="center">
 
-**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.0)**
+**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)**
 
 </div>
