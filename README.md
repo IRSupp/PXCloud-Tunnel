@@ -8,14 +8,14 @@ Connect your servers. Manage your tunnels from one menu.
 
 <p>
 <a href="https://t.me/irsupplm_bot"><img alt="Buy a license" src="https://img.shields.io/badge/BUY_A_LICENSE-irsupplm__bot-F4B942?style=for-the-badge&logo=telegram&logoColor=white"></a>
-<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1"><img alt="Download 1.8.1" src="https://img.shields.io/badge/DOWNLOAD-v1.8.1-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.2"><img alt="Download 1.8.2" src="https://img.shields.io/badge/DOWNLOAD-v1.8.2-2563EB?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 **[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال تلگرام / Telegram channel](https://t.me/irsuppchannel)**
 
 [راهنمای فارسی](#فارسی) · [English guide](#english)
 
-نسخهٔ پایدار **1.8.1** · Ubuntu **24.04** · **x86_64 / amd64**
+نسخهٔ پایدار **1.8.2** · Ubuntu **24.04** · **x86_64 / amd64**
 
 </div>
 
@@ -48,23 +48,23 @@ PXCloud بین سرور ایران و سرور خارج شما اتصال برق
 
 **محل اجرا: یک بار روی ایران، یک بار روی خارج.**
 
-با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.8.1 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
+با کاربر `root` وارد شوید. تمام دستورهای این کادر را کپی و اجرا کنید؛ فایل‌های نسخهٔ 1.8.2 دریافت و بررسی می‌شوند و سپس نصب شروع می‌شود:
 
 </div>
 
 ```bash
-mkdir -p /root/pxcloud-install-1.8.1 &&
-cd /root/pxcloud-install-1.8.1 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-1.8.1-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.2 &&
+cd /root/pxcloud-install-1.8.2 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/PXCloud-Tunnel-1.8.2-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
 <div dir="rtl">
 
-در پایان، با دستور زیر نسخه را ببینید. باید **1.8.1** نمایش داده شود:
+در پایان، با دستور زیر نسخه را ببینید. باید **1.8.2** نمایش داده شود:
 
 </div>
 
@@ -105,18 +105,18 @@ pxcloud --version
 
 ### ۴. اولین تانل را بسازید
 
-**برای راه‌اندازی سپند، در هر دو سرور گزینهٔ 2 — Sepand را انتخاب کنید.** بقیهٔ مراحل زیر یکسان است. سپند به‌صورت پیش‌فرض ۸ اتصال دارد؛ از تنظیمات پیشرفته هنگام نصب یا **8 — Edit connection settings** می‌توانید تعداد را بین ۱ تا ۳۲ انتخاب کنید. پورت و تعداد اتصال باید در دو سمت یکسان باشند. محدودکنندهٔ سرعت نرم‌افزاری ندارد؛ سرعت واقعی به مسیر و توان سرورها بستگی دارد.
+**برای راه‌اندازی سپند، در هر دو سرور گزینهٔ 2 — Sepand را انتخاب کنید.** بقیهٔ مراحل زیر یکسان است. سپند به‌صورت پیش‌فرض ۸ اتصال دارد؛ از تنظیمات پیشرفته هنگام نصب یا **8 — Edit Settings** می‌توانید تعداد را بین ۱ تا ۳۲ انتخاب کنید. پورت و تعداد اتصال باید در دو سمت یکسان باشند. محدودکنندهٔ سرعت نرم‌افزاری ندارد؛ سرعت واقعی به مسیر و توان سرورها بستگی دارد.
 
 مثال زیر رخش را نشان می‌دهد؛ اگر سپند را می‌خواهید، در تمام مراحل به‌جای **1 — Rakhsh**، گزینهٔ **2 — Sepand** را بزنید.
 
 **روی ایران** دستور `pxcloud` را بزنید:
 
-1. **1 — Rakhsh** و سپس **1 — Install** را انتخاب کنید.
+1. **1 — Rakhsh** و سپس **1 — Install / Setup** را انتخاب کنید.
 2. اگر اولین اتصال این جفت‌سرور است، نقش **A** و IP سرور خارج را وارد کنید. IP ایران خودکار تشخیص داده می‌شود؛ اگر تشخیص ممکن نباشد، برنامه می‌پرسد.
 3. مقابل `Use advanced settings?` برای تنظیمات پیشنهادی فقط Enter بزنید. سؤال‌های سایر تانل‌ها نمایش داده نمی‌شوند.
 4. بلافاصله بعد از نصب موفق، عنوان زرد **SERVER B CONNECTION CONFIG** و زیر آن متن کامل کانفیگ نمایش داده می‌شود. همهٔ خط‌ها را از `PXCT1:` تا `END` کپی کنید. تا Enter نزنید، برنامه به منو برنمی‌گردد. مسیر فایل خصوصی هم بالای همین بخش نوشته شده است.
 
-**روی خارج** دستور `pxcloud` را بزنید، **1 — Rakhsh** و سپس **1 — Install** را انتخاب کنید. اگر نقش پرسیده شد، **B** را وارد کنید. برای وارد کردن تنظیمات سه راه دارید؛ فقط یکی را انجام دهید:
+**روی خارج** دستور `pxcloud` را بزنید، **1 — Rakhsh** و سپس **1 — Install / Setup** را انتخاب کنید. اگر نقش پرسیده شد، **B** را وارد کنید. برای وارد کردن تنظیمات سه راه دارید؛ فقط یکی را انجام دهید:
 
 | گزینهٔ سمت خارج | چه کار کنید؟ |
 | :--- | :--- |
@@ -144,7 +144,7 @@ scp /etc/pxcloud/connections/next-peer.json "root@${PXC_FOREIGN_IP}:/root/Rakhsh
 
 </details>
 
-**ویرایش تنظیمات بعد از نصب:** روی ایران یا خارج، وارد منوی همان تانل و سپس **8 — Edit connection settings** شوید. مقدار خالی یعنی حفظ مقدار فعلی. تغییرات را مرور و با `y` اعمال کنید. سمت دیگر خودکار تغییر نمی‌کند؛ مقدارهای مشترک را در هر دو سمت یکسان تنظیم کنید. کلیدهای اتصال و تنظیمات سایر تانل‌ها حفظ می‌شوند.
+**ویرایش تنظیمات بعد از نصب:** روی ایران یا خارج، وارد منوی همان تانل و سپس **8 — Edit Settings** شوید. مقدار خالی یعنی حفظ مقدار فعلی. تغییرات را مرور و با `y` اعمال کنید. سمت دیگر خودکار تغییر نمی‌کند؛ مقدارهای مشترک را در هر دو سمت یکسان تنظیم کنید. کلیدهای اتصال و تنظیمات سایر تانل‌ها حفظ می‌شوند.
 
 | تانل | تنظیمات قابل ویرایش |
 | :--- | :--- |
@@ -157,7 +157,7 @@ scp /etc/pxcloud/connections/next-peer.json "root@${PXC_FOREIGN_IP}:/root/Rakhsh
 
 برای این تغییرها نیازی به ورود دوبارهٔ فایل نیست. بدون تغییر مقدار یا با رد تأیید، سرویس ری‌استارت نمی‌شود. تغییر مقدارهای مشترک می‌تواند تا یکسان‌شدن دو سمت، اتصال را قطع کند.
 
-برای به‌روزرسانی تنظیمات اتصال موجود، در منوی همان تانل گزینهٔ **I — Connection Setup** همان سه روش را باز می‌کند. این کار فقط اتصال انتخاب‌شده را نصب یا به‌روزرسانی می‌کند؛ فایل تانل یا جفت‌سرور دیگر رد می‌شود.
+برای واردکردن کانفیگ جایگزین روی سرور خارج، در منوی همان تانل گزینهٔ **1 — Install / Setup** همان سه روش را باز می‌کند. این کار فقط اتصال انتخاب‌شده را نصب یا به‌روزرسانی می‌کند؛ فایل تانل یا جفت‌سرور دیگر رد می‌شود.
 
 **Current Config** همیشه تنظیمات ذخیره‌شده و وضعیت سرویس محلی را نشان می‌دهد. کلیدهای خصوصی در نمایش عادی مخفی‌اند. گزینهٔ **F** با تأیید `SHOW` محتوای کامل فایل خصوصی را نمایش می‌دهد. در تنظیمات رخش، نوع انتقال با نام **UDP** یا **TCP** دیده می‌شود.
 
@@ -273,13 +273,13 @@ pxcloud test --tunnel all --full --seconds 20 --streams 1
 | **U** | دریافت و نصب آخرین نسخهٔ پایدار |
 | **L / X / 0** | لایسنس / حذف / خروج یا بازگشت |
 
-`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.8.1** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
+`L` برای License محفوظ است؛ Event Log با `G` باز می‌شود. حذف با `X` همچنان تأیید جداگانه می‌خواهد. رنگ‌ها فقط در ترمینال سازگار نمایش داده می‌شوند. این کلیدها مربوط به نسخهٔ **1.8.2** هستند؛ شماره‌های نسخه‌های قبلی متفاوت‌اند.
 
-نصب‌های قبلی بدون ساخت مجدد اتصال‌ها قابل استفاده‌اند. برای گرفتن فایل مستقل، روی ایران وارد **Current Config** همان تانل شوید. ابتدا هر دو سمت را به نسخهٔ جدید ارتقا دهید. فایل‌های قدیمی چندتانلی فقط برای سازگاری در مسیر قدیمی Import پذیرفته می‌شوند؛ آن‌ها را در Connection Setup وارد نکنید.
+نصب‌های قبلی بدون ساخت مجدد اتصال‌ها قابل استفاده‌اند. برای گرفتن فایل مستقل، روی ایران وارد **Current Config** همان تانل شوید. ابتدا هر دو سمت را به نسخهٔ جدید ارتقا دهید. فایل‌های قدیمی چندتانلی فقط برای سازگاری در مسیر قدیمی Import پذیرفته می‌شوند؛ آن‌ها را در Install / Setup مخصوص هر تونل وارد نکنید.
 
 ### آپدیت از داخل برنامه
 
-**برای ارتقا به 1.8.1، روی هر دو سرور گزینهٔ U را بزنید.** سپس روی ایران یک بار `sudo systemctl restart pxcloud-license.service` را اجرا کنید تا دریافت فرمان ربات فعال شود. اگر درخواست Unpair منتظر باشد، پس از دریافت فرمان تانل‌ها متوقف می‌شوند. ارتقای بسته به‌تنهایی تنظیمات اتصال را حذف نمی‌کند.
+**برای ارتقا به 1.8.2، روی هر دو سرور گزینهٔ U را بزنید.** سپس روی ایران یک بار `sudo systemctl restart pxcloud-license.service` را اجرا کنید تا دریافت فرمان ربات فعال شود. اگر درخواست Unpair منتظر باشد، پس از دریافت فرمان تانل‌ها متوقف می‌شوند. ارتقای بسته به‌تنهایی تنظیمات اتصال را حذف نمی‌کند.
 
 از نسخهٔ **1.7.2** به بعد، در منوی اصلی **U — Update to latest stable version** را بزنید. برنامه آخرین نسخهٔ پایدار گیت‌هاب را بررسی می‌کند؛ اگر جدیدتر باشد، دانلود و پس از تأیید امضا و صحت فایل‌ها نصب می‌شود. بعد، منوی نسخهٔ جدید خودکار باز می‌شود. اگر آپدیتی نباشد، چیزی تغییر نمی‌کند.
 
@@ -355,11 +355,16 @@ pxcloud license recover
 
 </details>
 
-هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.8.1](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)** است.
+هنگام گزارش خطا، شمارهٔ مرحله و متن خطا را بفرستید؛ رمز سرور، کلید لایسنس و فایل‌های خصوصی را در پیام عمومی نگذارید. جزئیات تغییرات و تست‌های نسخه در **[صفحهٔ انتشار 1.8.2](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.2)** است.
 
 </div>
 
 ---
+
+
+### وضعیت و لاگ هر تونل
+
+داخل منوی همان تونل، **5 — Status** وضعیت واقعی سرویس را نشان می‌دهد و **G — Logs** لاگ آن را باز می‌کند: آخرین ۵۰ خط، هشدارها و خطاها، یا بوت فعلی. برای تازه‌سازی دوباره گزینهٔ ۱ را بزنید؛ با ۰ برگردید. **8 — Edit Settings** برای تغییر تنظیمات و **C — Current Config** برای دیدن تنظیمات و کانفیگ سمت مقابل است. راه‌اندازی و ورود کانفیگ زیر **1 — Install / Setup** قرار دارد؛ هنگام جایگزینی کانفیگ روی خارج، برنامه تأیید می‌گیرد.
 
 ## English
 
@@ -384,19 +389,19 @@ If your Iran IP has already been exempted by the administrator, see **Exempt IPs
 
 ### 2. Install on both servers
 
-**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.8.1:
+**Run this once on Iran and once on Foreign, logged in as root.** Copy the whole block. It downloads, checks and installs version 1.8.2:
 
 ```bash
-mkdir -p /root/pxcloud-install-1.8.1 &&
-cd /root/pxcloud-install-1.8.1 &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-1.8.1-linux-x86_64.tar.gz &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/PXCloud-Tunnel-Install.sh &&
-curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.1/SHA256SUMS &&
+mkdir -p /root/pxcloud-install-1.8.2 &&
+cd /root/pxcloud-install-1.8.2 &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/PXCloud-Tunnel-1.8.2-linux-x86_64.tar.gz &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/PXCloud-Tunnel-Install.sh &&
+curl -fLO https://github.com/IRSupp/PXCloud-Tunnel/releases/download/v1.8.2/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 bash PXCloud-Tunnel-Install.sh
 ```
 
-Check the installed version; it should show **1.8.1**:
+Check the installed version; it should show **1.8.2**:
 
 ```bash
 pxcloud --version
@@ -427,18 +432,18 @@ Command checks do not renew or replace the six-hour licensing cycle. Unpair cann
 
 ### 4. Create your first tunnel
 
-**For Sepand, choose 2 — Sepand on both servers.** The remaining steps are the same. Sepand defaults to 8 connections; advanced installation settings or **8 — Edit connection settings** let you choose 1–32. Match the port and connection count on both endpoints. There is no software rate cap; actual throughput depends on your path and server capacity.
+**For Sepand, choose 2 — Sepand on both servers.** The remaining steps are the same. Sepand defaults to 8 connections; advanced installation settings or **8 — Edit Settings** let you choose 1–32. Match the port and connection count on both endpoints. There is no software rate cap; actual throughput depends on your path and server capacity.
 
 The example below uses Rakhsh. To install Sepand, substitute **2 — Sepand** wherever it says **1 — Rakhsh**.
 
 **On Iran**, run `pxcloud`:
 
-1. Select **1 — Rakhsh**, then **1 — Install**.
+1. Select **1 — Rakhsh**, then **1 — Install / Setup**.
 2. For the first connection in this pair, choose **A** and enter the foreign server IP. The local IP is detected automatically, or requested if detection is inconclusive.
 3. Press Enter at `Use advanced settings?` for the recommended defaults. Other tunnels' settings are not requested.
 4. After successful installation, the yellow **SERVER B CONNECTION CONFIG** heading appears automatically, followed by the complete connection block. Copy every line from `PXCT1:` through `END`. The menu waits until you press Enter. The saved private file path appears above this section.
 
-**On Foreign**, run `pxcloud`, select **1 — Rakhsh**, then **1 — Install**. Choose **B** if asked for the role. Choose just one of these three methods:
+**On Foreign**, run `pxcloud`, select **1 — Rakhsh**, then **1 — Install / Setup**. Choose **B** if asked for the role. Choose just one of these three methods:
 
 | Foreign setup option | What to do |
 | :--- | :--- |
@@ -462,7 +467,7 @@ Enter `/root/Rakhsh-peer.json` in **Import Config File** on Foreign. For another
 
 </details>
 
-**Edit settings after installation:** on either endpoint, open the selected tunnel and choose **8 — Edit connection settings**. Press Enter to retain a value, review the changes, then confirm with `y`. The peer is not updated automatically. Existing keys and other tunnels are preserved.
+**Edit settings after installation:** on either endpoint, open the selected tunnel and choose **8 — Edit Settings**. Press Enter to retain a value, review the changes, then confirm with `y`. The peer is not updated automatically. Existing keys and other tunnels are preserved.
 
 | Tunnel | Editable settings |
 | :--- | :--- |
@@ -475,7 +480,7 @@ Enter `/root/Rakhsh-peer.json` in **Import Config File** on Foreign. For another
 
 No config-file import is required for these edits. Unchanged values and cancellation do not restart services. Changing shared values may interrupt traffic until both endpoints match.
 
-To update an existing connection, open **I — Connection Setup** in that tunnel's menu. It offers the same three methods. Only the selected tunnel is installed or updated; wrong-tunnel and wrong-pair settings are rejected.
+To import replacement settings on Foreign/B, open **1 — Install / Setup** in that tunnel's menu. It offers the same three methods. Only the selected tunnel is installed or updated; wrong-tunnel and wrong-pair settings are rejected.
 
 **Current Config** shows saved settings and local service state at any time. Secrets remain hidden by default. **F**, followed by `SHOW`, displays the full private file. Rakhsh's transport setting is displayed as **UDP** or **TCP**.
 
@@ -579,13 +584,13 @@ The bold yellow **Server IPv4** line above the menu identifies the current serve
 | **U** | Download and install the latest stable version |
 | **L / X / 0** | Licensing / Uninstall / Exit or Back |
 
-`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.8.1**; earlier versions use different numbers.
+`L` is reserved for License; Event Log uses `G`. Uninstall with `X` still requires confirmation. Colors appear only in supported terminals. These keys apply to **1.8.2**; earlier versions use different numbers.
 
-Existing connections remain usable without rebuilding them. Upgrade both endpoints before using the new peer files. On Iran, open the connection's **Current Config** to generate its own file. Legacy multi-tunnel bundles remain supported only by the legacy import path; do not use them with Connection Setup.
+Existing connections remain usable without rebuilding them. Upgrade both endpoints before using the new peer files. On Iran, open the connection's **Current Config** to generate its own file. Legacy multi-tunnel bundles remain supported only by the legacy import path; do not use them with per-tunnel Install / Setup.
 
 ### Update from the menu
 
-**To upgrade to 1.8.1, choose U on both endpoints.** Then run `sudo systemctl restart pxcloud-license.service` once on Iran to load bot-command support. A pending Unpair request stops tunnels when received. Updating the package alone preserves connection settings.
+**To upgrade to 1.8.2, choose U on both endpoints.** Then run `sudo systemctl restart pxcloud-license.service` once on Iran to load bot-command support. A pending Unpair request stops tunnels when received. Updating the package alone preserves connection settings.
 
 Starting with **1.7.2**, select **U — Update to latest stable version** in the main menu. A newer stable GitHub release is downloaded, its signature and checksums are verified, and the package is installed. The updated menu opens automatically. If there is no newer version, nothing changes.
 
@@ -649,12 +654,17 @@ Recovery requires a valid local backup and fresh online approval. It does not re
 
 </details>
 
-When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.8.1 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)** for changes, validation details and signed-checksum instructions.
+When reporting an error, include the step number and error text. Keep server passwords, license keys and private files out of public messages. See the **[1.8.2 release notes](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.2)** for changes, validation details and signed-checksum instructions.
 
 ---
 
 <div align="center">
 
-**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.1)**
+**[خرید لایسنس / Buy a license](https://t.me/irsupplm_bot) · [کانال رسمی / Official channel](https://t.me/irsuppchannel) · [دانلود / Downloads](https://github.com/IRSupp/PXCloud-Tunnel/releases/tag/v1.8.2)**
 
 </div>
+
+### Tunnel status and logs
+
+Inside a tunnel menu, **5 — Status** shows the actual service state. **G — Logs** opens the latest 50 entries, warnings/errors or current-boot entries. Choose 1 again to refresh and 0 to return. Use **8 — Edit Settings** to change settings and **C — Current Config** to view settings and peer configuration. **1 — Install / Setup** handles installation and connection import; replacing an installed foreign endpoint’s settings requires confirmation.
+
